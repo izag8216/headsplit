@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="50%" stop-color="#161B22"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <linearGradient id="splitL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58A6FF"/>
+      <stop offset="100%" stop-color="#79C0FF"/>
+    </linearGradient>
+    <linearGradient id="splitR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7B72"/>
+      <stop offset="100%" stop-color="#FFA657"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="clipLeft">
+      <rect x="0" y="0" width="396" height="220"/>
+    </clipPath>
+    <clipPath id="clipRight">
+      <rect x="404" y="0" width="396" height="220"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="220" fill="url(#bg)" rx="0"/>
+
+  <!-- Decorative grid lines -->
+  <g opacity="0.06" stroke="#58A6FF" stroke-width="0.5">
+    <line x1="0" y1="55" x2="800" y2="55"/>
+    <line x1="0" y1="110" x2="800" y2="110"/>
+    <line x1="0" y1="165" x2="800" y2="165"/>
+    <line x1="200" y1="0" x2="200" y2="220"/>
+    <line x1="400" y1="0" x2="400" y2="220"/>
+    <line x1="600" y1="0" x2="600" y2="220"/>
+  </g>
+
+  <!-- Split line (jagged cut) -->
+  <polyline points="400,0 397,18 403,36 398,54 404,72 399,90 405,108 397,126 403,144 398,162 404,180 400,198 402,220"
+    fill="none" stroke="url(#splitL)" stroke-width="2.5" opacity="0.8" filter="url(#glow)"/>
+
+  <!-- Lightning bolts at split -->
+  <g opacity="0.3" fill="none" stroke="#FFA657" stroke-width="1">
+    <path d="M400,60 L408,72 L396,80 L406,95"/>
+    <path d="M400,130 L392,142 L404,150 L394,165"/>
+  </g>
+
+  <!-- Title: "head" (left side, blue) -->
+  <text x="388" y="108" text-anchor="end" font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif"
+    font-size="72" font-weight="800" fill="url(#splitL)" filter="url(#glow)" clip-path="url(#clipLeft)">
+    head
+  </text>
+
+  <!-- Title: "split" (right side, orange/red) -->
+  <text x="412" y="108" text-anchor="start" font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif"
+    font-size="72" font-weight="800" fill="url(#splitR)" filter="url(#glow)" clip-path="url(#clipRight)">
+    split
+  </text>
+
+  <!-- Subtitle -->
+  <text x="400" y="155" text-anchor="middle" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif"
+    font-size="16" fill="#8B949E" letter-spacing="3">
+    HEADLINE &amp; TITLE A/B VARIANT GENERATOR
+  </text>
+
+  <!-- Score bar decoration -->
+  <g transform="translate(260, 178)">
+    <rect x="0" y="0" width="280" height="6" rx="3" fill="#21262D"/>
+    <rect x="0" y="0" width="84" height="6" rx="3" fill="#58A6FF" opacity="0.7"/>
+    <rect x="86" y="0" width="56" height="6" rx="3" fill="#3FB950" opacity="0.7"/>
+    <rect x="144" y="0" width="70" height="6" rx="3" fill="#FFA657" opacity="0.7"/>
+    <rect x="216" y="0" width="42" height="6" rx="3" fill="#FF7B72" opacity="0.7"/>
+  </g>
+
+  <!-- Framework labels on score bar -->
+  <g font-family="'SF Mono','Cascadia Code',monospace" font-size="8" opacity="0.4">
+    <text x="302" y="198" fill="#58A6FF">AIDA</text>
+    <text x="338" y="198" fill="#3FB950">PAS</text>
+    <text x="388" y="198" fill="#FFA657">4U</text>
+    <text x="442" y="198" fill="#FF7B72">BAB</text>
+  </g>
+
+  <!-- Corner accents -->
+  <g opacity="0.15" stroke="#58A6FF" stroke-width="1.5" fill="none">
+    <polyline points="15,30 15,15 30,15"/>
+    <polyline points="770,15 785,15 785,30"/>
+    <polyline points="15,190 15,205 30,205"/>
+    <polyline points="770,205 785,205 785,190"/>
+  </g>
+</svg>
